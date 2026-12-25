@@ -161,15 +161,6 @@ setInterval(() => { if (!document.hidden && !document.body.classList.contains('l
 addEventListener('online', loadGaleri);
 
 /* Bagikan & pasang */
-$('#share').onclick = async () => {
-  if (!data) return toast('Informasi belum tersedia');
-  const s = data.summary;
-  const text = `Info jentik ${cfg.wilayah}. ${period()}: jentik ditemukan di ${s.positive} dari ${s.inspected} pemeriksaan. Yuk lakukan 3M Plus.`;
-  try {
-    if (navigator.share) await navigator.share({title:`Jumantik ${cfg.wilayah}`,text,url:cfg.situs});
-    else { await navigator.clipboard.writeText(`${text} ${cfg.situs}`); toast('Info disalin'); }
-  } catch (e) { if (e.name!=='AbortError') toast('Belum bisa dibagikan'); }
-};
 let promptEvent;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); promptEvent=e; });
 addEventListener('appinstalled', () => $('#install').hidden = true);

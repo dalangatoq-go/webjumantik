@@ -101,3 +101,6 @@ Foto baru: tambah baris berisi `path` file dari feed-media.
 ## v31
 - Header terang berlogo transparan, menu hamburger, 7 halaman layanan (menu2.js, header.css). Cache sw v31.
 - Panduan demam dan nomor darurat perlu disetujui petugas puskesmas.
+
+## v32
+- Tombol WhatsApp dengan caption ajakan di studio kartu; alamat www; perbaiki tombol bagikan ganda. Cache sw v32.

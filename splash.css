@@ -1,26 +1,29 @@
-#splash{gap:0;overflow:hidden;background:radial-gradient(90% 60% at 50% 36%,#2d55d8 0%,#15267a 45%,#070c2e 100%)}
-.sp-sky,.sp-sky b{position:absolute}.sp-sky{inset:0}
-.sp-sky b{bottom:-12px;width:var(--s);height:var(--s);border-radius:50%;border:1px solid #bff4ff99;opacity:0;animation:sp-bub 6s var(--d) linear infinite}
-.sp-stage{position:relative;width:min(340px,88vw);aspect-ratio:1;display:grid;place-items:center}
-.sp-drop{position:absolute;left:calc(50% - 9px);top:calc(50% - 9px);width:18px;height:18px;border-radius:0 50% 50% 50%;rotate:45deg;background:#9ff3ff;box-shadow:0 0 24px #7ff3ff;opacity:0;animation:sp-drop .9s cubic-bezier(.6,0,.9,.5) both}
-.sp-rip{position:absolute;inset:8%;border-radius:50%;border:1.5px solid #9ff3ff;opacity:0;animation:sp-rip 2.8s .85s ease-out infinite}.sp-rip+.sp-rip{animation-delay:1.55s}.sp-rip+.sp-rip+.sp-rip{animation-delay:2.25s}
-.sp-orbit{position:absolute;inset:0;animation:sp-spin 16s linear infinite}
-.sp-bug{position:absolute;left:50%;top:50%;width:26px;height:5px;margin:-2px -13px;border-radius:9px;background:linear-gradient(90deg,#ffe27a00,#ffe27a);transform:rotate(var(--a)) translateY(calc(min(340px,88vw)/-2.15));opacity:0;animation:sp-bug 5s calc(1.6s - var(--d)/6) both}
-.sp-mark{position:relative;width:86%;animation:sp-logo 1.2s .85s cubic-bezier(.2,1.4,.4,1) both}
-#splash .sp-mark img{width:100%;height:auto;background:none;border-radius:0;filter:drop-shadow(0 0 1px #fff) drop-shadow(0 0 1px #fff) drop-shadow(0 0 22px #ffffffa6)}
-.sp-mark span{position:absolute;inset:0;background:linear-gradient(105deg,#0000 40%,#fff 50%,#0000 60%) 160% 0/250% 100% no-repeat;-webkit-mask:url(assets/logo.webp) center/100% 100%;mask:url(assets/logo.webp) center/100% 100%;animation:sp-shine 2.4s 2.1s ease-in-out infinite}
-#splash .sp-title{font:800 clamp(2rem,9vw,2.6rem)/1.1 var(--display);color:#fff;animation:sp-wipe .9s 1.7s cubic-bezier(.7,0,.2,1) both}
-#splash .sp-tag{margin-top:6px;color:#cfe0ff;animation:sp-up .8s 2.4s both}
-.sp-mas{width:min(170px,42vw);height:auto;margin-top:18px;animation:sp-up 1s 2.8s cubic-bezier(.2,1.5,.4,1) both,sp-float 2.6s 3.8s ease-in-out infinite}
-#splash.out{opacity:0;scale:1.08;transition:opacity .5s,scale .5s}
-@media(max-height:620px){.sp-stage{width:250px}.sp-mas{width:110px;margin-top:8px}}
-@keyframes sp-drop{0%{opacity:0;translate:0 -46vh}15%{opacity:1}95%{opacity:1;translate:0 0}100%{opacity:0;scale:2.5}}
-@keyframes sp-rip{0%{opacity:.8;transform:scale(.1)}100%{opacity:0;transform:scale(1.35)}}
-@keyframes sp-logo{0%{opacity:0;scale:.3;filter:blur(14px)}100%{opacity:1;scale:1;filter:blur(0)}}
-@keyframes sp-shine{55%,100%{background-position:-60% 0}}
-@keyframes sp-wipe{from{clip-path:inset(0 100% 0 0);translate:-14px 0}to{clip-path:inset(0)}}
-@keyframes sp-up{from{opacity:0;translate:0 30px}}
-@keyframes sp-float{50%{translate:0 -8px}}
-@keyframes sp-spin{to{rotate:360deg}}
-@keyframes sp-bug{15%,70%{opacity:.9}100%{opacity:0}}
-@keyframes sp-bub{10%{opacity:.8}100%{opacity:0;translate:0 -100vh}}
+/* Splash: poster penuh + loading bar. Ukuran poster 941x1672. */
+#splash{display:block;gap:0;overflow:hidden;background:#001f61}
+.nosplash #splash{display:none}
+/* latar buram untuk layar lebih lebar dari poster (tablet, desktop, lanskap) */
+.sp-bg{position:absolute;inset:-40px;background:url(data:image/webp;base64,UklGRvoDAABXRUJQVlA4IO4DAACQEQCdASokAEAAPsVOnEunpCKhsA6o8BiJbACdMtU6f8d5oHQ/V+8zyMxsIQG3F8wHnc+jL/H+mB1FO8t/4mga87PrtQC7f3wZf33rzU0gU0/yAahAmHBhQqOxtBa8Xd9gGcsg5qO42cCo6B8XPGZlnYY/kNVowYVnhNR7sbLsIUIzBELF8k9lBDh3DLjfg1zz4uWFAAD79h122Cz7tkNM/2+00C/l61WXTg43A6vkR+z2omSHrCM0+OYTk59S7oTe6z5Tg47QfyE9PM+fBExA0+IT2xbARp8Dxupv6J+FwcKQ9IoXTLHorivdM2bm3pgxV324hruBxYO+lgJg8uwTYiSXBEMWIM3hB42lIoPYFx6YhZiRcLwa4z47w0WuKNDRoCGkA8NKTsu1iwHUfBJH6K5GOKGVj0PZQ3WxgT928nTWCF91zpqSCI38bmVAevFkHwWhY6YmakIrlD2/DnehLCJNqRV4kLcHDNb5toffJrCX3QrKEFgT0hQu0rU+aNjp8RkAbIjPnX4RXaRP0Ia7h2b6B/fhVu8XHin+I5kfEsDQyTnw6frVZ6nQo5RQKdvHTAfo9qsGYPBw+Z7nf2Lu5IQEJhFf7tjyuUnoOEcK2+IGvloU83RySF9/MdxF9zagK1bF0NIJxHzYi8+18sEQi78BIfD/VWytrhtnmn4XY0RmXIY0uOQWmc1wXlAqGq8NIBhPdLdAS+7/1D62rvaT9e9t7kpmctdgczMPEBBLp/cxys3/irywk3/KUCoBNftjOsF2ZY8NNdGppWs/rtkYr7XLjwe4GL4U6n2YIqPc0WAs7XTM5pILjuJlFdzH4VTq4vA2mVmHIbsaBdmN5bho4lxf/+hND1OcE+KymgM5O4s63H81V7XlZfUFbFilo9GXE938HlDk4bo+jCBy23I9CsBputBZlad7lcT+olHalFgg6aEqIGMBnQHXSykT3O/ic74v9zMe+RSLo3eoFCeo+zAfQg0i3eGLavWRvng6POHknJ0GOZ8RBTAKgg02CSLjDkCv/m15PBlSNTr3egHYv1EbKmHk41szeHOM+88yQiKzvfXHCiNeMHeSdkiTmGMT7/BV9KH+/RJGec1ulKn+yjH8p766Hri8ckm4ezc74Kk7Dc1CMEsqjOymem6dzUfJkG0cCre7gL7XGOGXwCpSioPlV/J1gqHFb7H37zWZr/z3vDokdPq1no9XAHpQ74x7WGsVZ1I0z6nyWo03QhrdNyCRPm5EU7aDJXBMueRPPnQr8/8NaHrIy442T9Cx4E1euQGC4PWVjow3WinmlwKLmuxoK5HpH4SqcM/JijpvE/XupLZvaEK91zMGQAAA) center/cover;filter:blur(24px) brightness(.7)}
+/* --w: di HP memenuhi lebar (potong samping maks. 9%), di layar lebar poster tampil utuh */
+.sp-art{--w:min(118vw,56.28vh);position:absolute;top:0;left:50%;width:var(--w);height:calc(var(--w)*1.7768);margin-left:calc(var(--w)/-2);background:url(data:image/webp;base64,UklGRvoDAABXRUJQVlA4IO4DAACQEQCdASokAEAAPsVOnEunpCKhsA6o8BiJbACdMtU6f8d5oHQ/V+8zyMxsIQG3F8wHnc+jL/H+mB1FO8t/4mga87PrtQC7f3wZf33rzU0gU0/yAahAmHBhQqOxtBa8Xd9gGcsg5qO42cCo6B8XPGZlnYY/kNVowYVnhNR7sbLsIUIzBELF8k9lBDh3DLjfg1zz4uWFAAD79h122Cz7tkNM/2+00C/l61WXTg43A6vkR+z2omSHrCM0+OYTk59S7oTe6z5Tg47QfyE9PM+fBExA0+IT2xbARp8Dxupv6J+FwcKQ9IoXTLHorivdM2bm3pgxV324hruBxYO+lgJg8uwTYiSXBEMWIM3hB42lIoPYFx6YhZiRcLwa4z47w0WuKNDRoCGkA8NKTsu1iwHUfBJH6K5GOKGVj0PZQ3WxgT928nTWCF91zpqSCI38bmVAevFkHwWhY6YmakIrlD2/DnehLCJNqRV4kLcHDNb5toffJrCX3QrKEFgT0hQu0rU+aNjp8RkAbIjPnX4RXaRP0Ia7h2b6B/fhVu8XHin+I5kfEsDQyTnw6frVZ6nQo5RQKdvHTAfo9qsGYPBw+Z7nf2Lu5IQEJhFf7tjyuUnoOEcK2+IGvloU83RySF9/MdxF9zagK1bF0NIJxHzYi8+18sEQi78BIfD/VWytrhtnmn4XY0RmXIY0uOQWmc1wXlAqGq8NIBhPdLdAS+7/1D62rvaT9e9t7kpmctdgczMPEBBLp/cxys3/irywk3/KUCoBNftjOsF2ZY8NNdGppWs/rtkYr7XLjwe4GL4U6n2YIqPc0WAs7XTM5pILjuJlFdzH4VTq4vA2mVmHIbsaBdmN5bho4lxf/+hND1OcE+KymgM5O4s63H81V7XlZfUFbFilo9GXE938HlDk4bo+jCBy23I9CsBputBZlad7lcT+olHalFgg6aEqIGMBnQHXSykT3O/ic74v9zMe+RSLo3eoFCeo+zAfQg0i3eGLavWRvng6POHknJ0GOZ8RBTAKgg02CSLjDkCv/m15PBlSNTr3egHYv1EbKmHk41szeHOM+88yQiKzvfXHCiNeMHeSdkiTmGMT7/BV9KH+/RJGec1ulKn+yjH8p766Hri8ckm4ezc74Kk7Dc1CMEsqjOymem6dzUfJkG0cCre7gL7XGOGXwCpSioPlV/J1gqHFb7H37zWZr/z3vDokdPq1no9XAHpQ74x7WGsVZ1I0z6nyWo03QhrdNyCRPm5EU7aDJXBMueRPPnQr8/8NaHrIy442T9Cx4E1euQGC4PWVjow3WinmlwKLmuxoK5HpH4SqcM/JijpvE/XupLZvaEK91zMGQAAA) center/100% 100%}
+@supports(height:100dvh){.sp-art{--w:min(118vw,56.28dvh)}}
+.sp-art img{display:block;width:100%;height:100%;opacity:0;transform:scale(1.05);transition:opacity .6s ease,transform 1.4s cubic-bezier(.2,.8,.2,1)}
+#splash.ready .sp-art img{opacity:1;transform:none}
+/* tepi poster dibuat lembut saat ada latar di samping */
+@media(min-aspect-ratio:3/5){.sp-art{-webkit-mask:linear-gradient(90deg,#0000,#000 6%,#000 94%,#0000);mask:linear-gradient(90deg,#0000,#000 6%,#000 94%,#0000)}}
+.sp-load{position:absolute;left:0;right:0;bottom:0;padding:28px max(24px,env(safe-area-inset-right)) calc(clamp(10px,3.5vh,44px) + env(safe-area-inset-bottom)) max(24px,env(safe-area-inset-left));background:linear-gradient(#001f6100,#001f61e6 45%,#001f61);animation:sp-up .6s .25s both}
+.sp-load>*{width:min(100%,380px);margin-inline:auto}
+.sp-row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-weight:700;font-size:clamp(.82rem,3.6vw,.95rem);color:#fff;text-align:left}
+.sp-pct{color:#ffd83d;font-variant-numeric:tabular-nums}
+.sp-bar{height:14px;margin-top:8px;padding:3px;border-radius:99px;background:#ffffff1f;box-shadow:inset 0 0 0 1px #ffffff40}
+.sp-bar i{display:block;position:relative;overflow:hidden;height:100%;border-radius:99px;background:linear-gradient(90deg,#ffb300,#ffe45c);transform:scaleX(0);transform-origin:left}
+.sp-bar i::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,#0000 30%,#ffffffb3 50%,#0000 70%);animation:sp-shine 1.4s linear infinite}
+#splash .sp-note{margin:8px auto 0;font-size:clamp(.72rem,3vw,.82rem);color:#b9cbf5;text-align:center}
+/* keluar: memudar sambil sedikit membesar */
+#splash.out{opacity:0;transform:scale(1.06);transition:opacity .6s ease,transform .6s ease}
+@media(max-height:460px){.sp-load{padding-top:16px}.sp-note{display:none}.sp-bar{height:11px;margin-top:5px}}
+.lite .sp-bg{filter:none;opacity:.5}
+.lite .sp-art img{transform:none;transition:opacity .3s}
+.lite .sp-bar i::after{display:none}
+@media(prefers-reduced-motion:reduce){.sp-art img{transform:none}.sp-load,.sp-bar i::after{animation:none}#splash.out{transform:none}}
+@keyframes sp-up{from{opacity:0;transform:translateY(20px)}}
+@keyframes sp-shine{from{transform:translateX(-100%)}to{transform:translateX(100%)}}

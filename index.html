@@ -26,15 +26,15 @@
 </head>
 <body>
 <div id="splash" role="status" aria-label="Memuat Jumantik Warakas">
-  <div class="sp-sky" aria-hidden="true"><b style="left:8%;--s:6px;--d:0s"></b><b style="left:19%;--s:3px;--d:2s"></b><b style="left:31%;--s:8px;--d:4s"></b><b style="left:46%;--s:4px;--d:1s"></b><b style="left:63%;--s:7px;--d:3s"></b><b style="left:77%;--s:3px;--d:5s"></b><b style="left:89%;--s:9px;--d:2.5s"></b><b style="left:95%;--s:4px;--d:0.8s"></b></div>
-  <div class="sp-stage">
-    <span class="sp-drop" aria-hidden="true"></span><span class="sp-rip"></span><span class="sp-rip"></span><span class="sp-rip"></span>
-    <div class="sp-orbit" aria-hidden="true"><i class="sp-bug" style="--a:0deg;--d:-0.0s"></i><i class="sp-bug" style="--a:60deg;--d:-0.7s"></i><i class="sp-bug" style="--a:120deg;--d:-1.4s"></i><i class="sp-bug" style="--a:180deg;--d:-2.0999999999999996s"></i><i class="sp-bug" style="--a:240deg;--d:-2.8s"></i><i class="sp-bug" style="--a:300deg;--d:-3.5s"></i></div>
-    <div class="sp-mark"><img src="assets/logo.webp" alt="Logo Jumantik" width="900" height="455"><span aria-hidden="true"></span></div>
+  <div class="sp-bg" aria-hidden="true"></div>
+  <div class="sp-art">
+    <img src="assets/splash.webp" srcset="assets/splash-640.webp 640w, assets/splash.webp 941w" sizes="(max-aspect-ratio: 9/16) 118vw, 57vh" alt="Pusat Laporan Pantau Jentik Digital Kelurahan Warakas. Satu data, satu aksi, Warakas bebas jentik." width="941" height="1672" fetchpriority="high" decoding="async">
   </div>
-  <p class="sp-title">Jumantik <b>Warakas</b></p>
-  <p class="sp-tag">Cek jentik, jaga keluarga</p>
-  <img class="sp-mas" src="assets/mascot/halo.webp" alt="" width="248" height="260">
+  <div class="sp-load">
+    <div class="sp-row"><span class="sp-msg">Menyiapkan aplikasi…</span><span class="sp-pct" aria-hidden="true">0%</span></div>
+    <div class="sp-bar" aria-hidden="true"><i></i></div>
+    <p class="sp-note">Cek jentik, jaga keluarga</p>
+  </div>
 </div>
 <script>
 (()=>{const s=document.getElementById('splash');
@@ -42,8 +42,20 @@ if(document.documentElement.classList.contains('nosplash'))return s.remove();
 const root=document.documentElement;root.classList.add('splashing');
 const lock=v=>[...document.body.children].forEach(e=>e!==s&&(e.inert=v));
 document.addEventListener('DOMContentLoaded',()=>s.isConnected&&lock(true));
+const img=s.querySelector('img'),show=()=>s.classList.add('ready');
+img.complete?show():(img.onload=img.onerror=show);
+const msg=s.querySelector('.sp-msg'),pct=s.querySelector('.sp-pct'),bar=s.querySelector('.sp-bar i'),DUR=7000,t0=performance.now();
+const steps=[[0,'Menyiapkan aplikasi…'],[25,'Memuat data wilayah RW…'],[50,'Menyusun laporan pantau jentik…'],[75,'Menyiapkan info cegah DBD…'],[96,'Siap! Selamat datang']];
+let last=0;
+const tick=now=>{const x=Math.min(Math.max((now-t0)/(DUR-300),0),1),p=Math.round((1-Math.pow(1-x,1.6))*100);
+bar.style.transform='scaleX('+p/100+')';pct.textContent=p+'%';
+let i=last;while(i<steps.length-1&&p>=steps[i+1][0])i++;
+if(i!==last){last=i;msg.textContent=steps[i][1]}
+if(x<1&&s.isConnected)requestAnimationFrame(tick)};
+requestAnimationFrame(tick);
 setTimeout(()=>{try{sessionStorage.setItem('jw-splash','1')}catch(e){}
-lock(false);root.classList.remove('splashing');s.classList.add('out');setTimeout(()=>s.remove(),500)},7000)})();
+bar.style.transform='scaleX(1)';pct.textContent='100%';msg.textContent=steps[steps.length-1][1];
+lock(false);root.classList.remove('splashing');s.classList.add('out');setTimeout(()=>s.remove(),650)},DUR)})();
 </script>
 <a class="skip" href="#isi">Langsung ke isi</a>
 <header class="top"><div class="wrap top-in">

@@ -1,5 +1,6 @@
 /* Studio kartu: cap, maskot, unduh PNG/PDF */
 (()=>{'use strict';
+const AJAK='https://www.jumantik-warakas.my.id',ajakan=j=>`🦟 Kenalan lebih dekat dengan Tim Jumantik Warakas!\n\nAda aksi menarik di balik gerakan kecil kami untuk Warakas yang lebih sehat. 👀\n\n${j}\n\nYuk, intip di sini! 👇\n${AJAK}`;
 const cfg=window.JUMANTIK_PUBLIC_CONFIG,read=k=>{try{return JSON.parse(localStorage.getItem(k))}catch{return null}};
 const T={Emas:['#2a0a16','#5c1530','#f6d27a','#fff7e6'],Gading:['#fbf3df','#f1e2bd','#a3271f','#2b2118'],Senja:['#ff6a4d','#7a1f6e','#ffe27a','#fff']};
 const img=s=>new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=s});
@@ -22,7 +23,7 @@ async function draw(o,tm,H){
  p.font='800 32px Bricolage,sans-serif';p.fillText('GERAKAN',0,-14);p.fillText('WARGA',0,24);p.font='700 19px Jakarta,sans-serif';p.fillText(tgl,0,58);
  p.globalCompositeOperation='destination-out';for(let i=0;i<900;i++)p.fillRect(Math.random()*320-160,Math.random()*320-160,Math.random()*4,2);
  g.save();g.translate(470,H-260);g.rotate(-.2);g.drawImage(s,-140,-140,280,280);g.restore();
- txt('Ayo 3M Plus',84,H-170,38,ac,'Bricolage',800);txt(cfg.situs.replace('https://',''),84,H-122,25);txt(`No. JW-${now.toISOString().slice(2,10).replace(/-/g,'')}-${String(now.getTime()).slice(-4)}`,84,H-80,22);
+ txt('Ayo 3M Plus',84,H-170,38,ac,'Bricolage',800);txt(AJAK.replace('https://',''),84,H-122,25);txt(`No. JW-${now.toISOString().slice(2,10).replace(/-/g,'')}-${String(now.getTime()).slice(-4)}`,84,H-80,22);
  return c}
 function pdf(c){const j=atob(c.toDataURL('image/jpeg',.92).split(',')[1]),w=595,h=595*c.height/c.width|0,cm=`q ${w} 0 0 ${h} 0 0 cm /I Do Q`;
  const objs=['<</Type/Catalog/Pages 2 0 R>>','<</Type/Pages/Kids[3 0 R]/Count 1>>',`<</Type/Page/Parent 2 0 R/MediaBox[0 0 ${w} ${h}]/Resources<</XObject<</I 4 0 R>>>>/Contents 5 0 R>>`,`<</Type/XObject/Subtype/Image/Width ${c.width}/Height ${c.height}/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode/Length ${j.length}>>stream\n${j}\nendstream`,`<</Length ${cm.length}>>stream\n${cm}\nendstream`];
@@ -31,11 +32,13 @@ function pdf(c){const j=atob(c.toDataURL('image/jpeg',.92).split(',')[1]),w=595,
  return new Blob([Uint8Array.from(s,ch=>ch.charCodeAt(0))],{type:'application/pdf'})}
 const d=document.createElement('dialog');d.className='studio';document.body.append(d);d.addEventListener('keydown',e=>e.stopPropagation());addEventListener('popstate',()=>d.close());
 function kartu(o){let tm='Emas',H=1350,c,ver=0;
- d.innerHTML=`<button data-a="x">Tutup</button><img alt="Pratinjau kartu: ${o.judul}"><div class="seg">${Object.keys(T).map(k=>`<button data-t="${k}">${k}</button>`).join('')}<button data-h="1350">Feed</button><button data-h="1920">Story</button></div><div class="seg"><button data-a="s">Bagikan</button><button data-a="p">Unduh PNG</button><button data-a="f">Unduh PDF</button></div><p role="status"></p>`;
+ d.innerHTML=`<button data-a="x">Tutup</button><img alt="Pratinjau kartu: ${o.judul}"><div class="seg">${Object.keys(T).map(k=>`<button data-t="${k}">${k}</button>`).join('')}<button data-h="1350">Feed</button><button data-h="1920">Story</button></div><button class="wa" data-a="w">Kirim ajakan ke WhatsApp</button><div class="seg"><button data-a="s">Bagikan gambar</button><button data-a="p">Unduh PNG</button><button data-a="f">Unduh PDF</button></div><p role="status"></p>`;
  const paint=async()=>{const v=++ver,n=await draw(o,tm,H);if(v!==ver)return;c=n;d.querySelector('img').src=c.toDataURL();d.querySelectorAll('[data-t],[data-h]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===tm||+b.dataset.h===H))};
  const save=(blob,n)=>{const l=Object.assign(document.createElement('a'),{href:URL.createObjectURL(blob),download:n});l.click();setTimeout(()=>URL.revokeObjectURL(l.href),4000)};
- d.onclick=async e=>{e.stopPropagation();const x=e.target.dataset;if(x.t){tm=x.t;paint()}else if(x.h){H=+x.h;paint()}else if(x.a==='x')d.close();else if(x.a&&c){if(x.a==='f')return save(pdf(c),'jumantik-warakas.pdf');c.toBlob(async bl=>{if(x.a==='p')return save(bl,'jumantik-warakas.png');const f=new File([bl],'jumantik-warakas.png',{type:'image/png'});try{if(navigator.canShare?.({files:[f]}))await navigator.share({files:[f],text:`${o.judul} ${cfg.situs}`});else d.querySelector('p').textContent='Perangkat ini belum bisa berbagi gambar. Pakai Unduh PNG.'}catch(er){if(er.name!=='AbortError')d.querySelector('p').textContent='Gagal dibagikan. Coba unduh.'}})}};
+ d.onclick=async e=>{e.stopPropagation();const x=e.target.dataset;if(x.t){tm=x.t;paint()}else if(x.h){H=+x.h;paint()}else if(x.a==='x')d.close();else if(x.a==='w')window.open('https://wa.me/?text='+encodeURIComponent(ajakan(o.judul)),'_blank','noopener');else if(x.a&&c){if(x.a==='f')return save(pdf(c),'jumantik-warakas.pdf');c.toBlob(async bl=>{if(x.a==='p')return save(bl,'jumantik-warakas.png');const f=new File([bl],'jumantik-warakas.png',{type:'image/png'});try{if(navigator.canShare?.({files:[f]}))await navigator.share({files:[f],text:ajakan(o.judul)});else d.querySelector('p').textContent='Perangkat ini belum bisa berbagi gambar. Pakai Unduh PNG.'}catch(er){if(er.name!=='AbortError')d.querySelector('p').textContent='Gagal dibagikan. Coba unduh.'}})}};
  d.showModal();paint()}
 window.JW.kartu=kartu;
-window.JW.share=()=>{const s=read('jw-rekap-v1')?.summary;kartu({judul:'Sudah cek jentik di rumahmu?',mas:'toa',poin:[...(s?[`${s.inspected} pemeriksaan tercatat`,`${s.positive} menemukan jentik, ${s.inspected-s.positive} tidak`,`Data ${s.firstDate} sampai ${s.lastDate}`]:['Lihat kondisi terbaru di situs kami']),'Kuras, tutup, daur ulang, setiap minggu']})};
-})();
+window.JW.share=()=>{
+ const caption="🦟 Kenalan lebih dekat dengan Tim Jumantik Warakas!\n\nAda aksi menarik di balik gerakan kecil kami untuk Warakas yang lebih sehat. 👀\n\nYuk, intip di sini! 👇\nhttps://www.jumantik-warakas.my.id/";
+ window.location.href="https://wa.me/?text="+encodeURIComponent(caption);
+};})();

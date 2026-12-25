@@ -26,7 +26,7 @@ function lapor(){
  const rw=sel([...document.querySelectorAll('#tiles .tile')].map(t=>'RW '+t.dataset.rw).concat('RW lain / tidak tahu')),
  tp=sel(['Bak mandi','Drum atau tandon','Barang bekas','Talang atau saluran','Tempat lain']),
  ct=Object.assign(h('textarea','pick-rw'),{rows:3,maxLength:200,placeholder:'Contoh: ada ember berisi air di dekat pos ronda'}),msg=h('p','big');
- const teks=()=>`Halo Kak Kader, saya mau melaporkan tempat yang mungkin ada jentik.\nWilayah: ${rw.value}\nTempat: ${tp.value}\nCatatan: ${ct.value.trim()||'-'}`;
+ const teks=()=>`Halo Kak Kader, saya mau melaporkan tempat yang mungkin ada jentik.\nWilayah: ${rw.value}\nTempat: ${tp.value}\nCatatan: ${ct.value.trim()||'-'}\n\n🦟 Salam dari Tim Jumantik Warakas!\nBersama menjaga lingkungan agar lebih sehat.\nhttps://www.jumantik-warakas.my.id/`;
  open('Lapor jentik ke kader',say('cari','Lihat genangan mencurigakan? Susun pesannya, lalu kirim ke kader atau pengurus RT.'),field('Wilayah',rw),field('Jenis tempat',tp),field('Catatan',ct),
   btn('Kirim lewat WhatsApp',()=>window.open('https://wa.me/?text='+encodeURIComponent(teks()),'_blank','noopener'),'btn sun wide'),
   btn('Salin pesan',()=>navigator.clipboard?.writeText(teks()).then(()=>msg.textContent='Pesan disalin.',()=>msg.textContent='Belum bisa menyalin.'),'btn line wide'),msg,

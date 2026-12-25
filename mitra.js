@@ -35,9 +35,8 @@ async function partner(){
     h('div','actions no-print', contact,
       btn('Simpan ringkasan (PDF)', () => print(), 'btn line'),
       btn('Kirim tautan', async () => {
-        try { if (navigator.share) await navigator.share({title:'Jumantik '+cfg.wilayah, url:cfg.situs});
-          else { await navigator.clipboard.writeText(cfg.situs); msg.textContent = 'Tautan disalin.'; } }
-        catch (e) { if (e.name !== 'AbortError') msg.textContent = cfg.situs; }
+        const caption = `🦟 Kenalan lebih dekat dengan Tim Jumantik Warakas!\n\nAda aksi menarik di balik gerakan kecil kami untuk Warakas yang lebih sehat. 👀\n\nYuk, intip di sini! 👇\n${cfg.situs}`;
+        window.open('https://wa.me/?text='+encodeURIComponent(caption),'_blank','noopener');
       }, 'btn line')), msg);
   try {
     const r = await fetch(cfg.wawasan,{signal:AbortSignal.timeout(12000)}); if (!r.ok) throw r.status;
